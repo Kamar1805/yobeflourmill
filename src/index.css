@@ -1,0 +1,90 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --yobe-green: #2d7d32;
+  --yobe-light-green: #4caf50;
+  --yobe-dark-green: #1b5e20;
+  --yobe-accent: #81c784;
+  --yobe-gold: #ffd700;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  @apply bg-white text-gray-900;
+  overflow-x: hidden;
+}
+
+.hero-bg {
+  background: linear-gradient(rgba(27, 94, 32, 0.8), rgba(27, 94, 32, 0.9));
+}
+
+.section-bg {
+  background: linear-gradient(to bottom, #f8fffe, #ffffff);
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(45, 125, 50, 0.15);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--yobe-green), var(--yobe-light-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+  padding: 8px 4px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background: var(--yobe-green);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.floating-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.pulse-green {
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 125, 50, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(45, 125, 50, 0); }
+}
