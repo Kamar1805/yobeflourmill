@@ -103,4 +103,5 @@ const Management = ({ managementTeam }) => {
   );
 };
 
+
 export default Management;
